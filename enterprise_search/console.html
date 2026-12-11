@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Search · Publisher Console</title>
+  <link rel="stylesheet" href="/console.css">
+  <script defer src="/ui.js"></script>
+  <script defer src="/console.js"></script>
+</head>
+<body>
+  <header class="top">
+    <strong>Publisher Console</strong>
+    <a class="header-link" href="/search">Search</a>
+    <div id="account" hidden><span id="identity"></span> <button id="signout" class="quiet">Sign out</button></div>
+  </header>
+  <main>
+    <form id="login" class="panel login">
+      <h1>Publisher Console</h1>
+      <label>Access token <input name="token" type="password" required autocomplete="off"></label>
+      <button>Sign in</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="workspace" hidden>
+      <div class="page-heading">
+        <h1>Publisher Console</h1>
+        <button id="refresh" class="quiet">Refresh</button>
+      </div>
+      <div class="publisher-grid">
+          <section class="panel publisher-sidebar">
+            <h2>Publishing domains</h2>
+            <div id="domains"></div>
+            <details id="registration">
+              <summary>Register a domain</summary>
+              <form id="register" class="stack">
+                <label>Domain name <input name="name" placeholder="research.company" required></label>
+                <label>Description <input name="description" maxlength="1000"></label>
+                <label>Domain type <select name="domain_type">
+                  <option value="managed">Resource catalog</option>
+                  <option value="website">Crawl a website</option>
+                </select></label>
+                <button>Register</button>
+              </form>
+            </details>
+          </section>
+          <section class="panel" id="selected" hidden>
+            <h2 id="domain-name"></h2>
+            <p id="domain-meta" class="muted"></p>
+            <p id="domain-error" class="error"></p>
+            <div id="challenge" hidden><label><span id="challenge-instructions"></span>
+              <input id="challenge-value" readonly></label></div>
+            <div class="actions">
+              <button id="crawl">Reindex domain</button>
+              <button id="verify" class="quiet">Verify and index</button>
+            </div>
+            <details id="policy-editor">
+              <summary>Domain policy</summary>
+              <form id="policy" class="stack">
+                <label class="inline"><input name="enabled" type="checkbox"> Enable indexing and discovery</label>
+                <label>Allowed groups <input name="groups" placeholder="Comma-separated group names"></label>
+                <label>Domain managers <input name="members" placeholder="Comma-separated publisher names"></label>
+                <button>Save policy</button>
+              </form>
+            </details>
+            <h3>Published resources</h3>
+            <details id="resource-editor">
+              <summary>Add resource</summary>
+              <form id="publish-resource" class="stack">
+                <label>Path within this domain <input name="slug" placeholder="Spain/Benefits/Reimbursement" required maxlength="512"></label>
+                <label>Title <input name="title" placeholder="Create supplier invoice" required maxlength="200"></label>
+                <label>Search description <textarea name="description" rows="3" required maxlength="1000"></textarea></label>
+                <label>Source URL or reference <input name="reference" placeholder="https://… or oracle-mcp#create_invoice" required maxlength="2048"></label>
+                <label>How to use this resource <textarea name="instructions" rows="3" maxlength="4000" placeholder="What an agent or employee should do after finding it"></textarea></label>
+                <label>Keywords <input name="keywords" placeholder="Comma-separated terms"></label>
+                <label>Negative keywords <input name="negative_keywords" placeholder="Comma-separated phrases that exclude this resource"></label>
+                <label>Allowed groups <input name="groups" placeholder="Leave empty for organization access"></label>
+                <div class="actions">
+                  <button>Publish resource</button>
+                  <button type="button" class="quiet" id="cancel-resource" hidden>Cancel edit</button>
+                </div>
+              </form>
+            </details>
+            <div id="published-resources" aria-label="Domain map"></div>
+            <details>
+              <summary>Domain manifest</summary>
+              <div class="actions"><button id="export-manifest" class="quiet">Export JSON</button></div>
+              <form id="import-manifest" class="stack">
+                <label>Import entries from a manifest <input name="file" type="file" accept=".json,application/json" required></label>
+                <button>Merge entries</button>
+              </form>
+              <p id="manifest-status" role="status"></p>
+            </details>
+            <h3>Visibility</h3>
+            <div id="metrics" class="metrics"></div>
+            <h3>Search queries</h3>
+            <label>Filter by query or show appearances
+              <input id="filter-queries" type="search" placeholder="Filter queries">
+            </label>
+            <label class="inline"><input id="appeared-only" type="checkbox"> Domain appeared in results</label>
+            <div id="query-report"></div>
+            <div id="query-pages" class="actions"></div>
+            <h3>Most visible resources</h3>
+            <div id="resource-report"></div>
+            <h3>Tracked queries</h3>
+            <form id="track-query" class="stack">
+              <label>Search query <input name="query" placeholder="compare competitor pricing" required maxlength="500"></label>
+              <button>Track query</button>
+            </form>
+            <div id="tracked-queries"></div>
+            <h3>Daily impressions</h3>
+            <div id="visibility"></div>
+            <h3>Recent crawls</h3>
+            <div id="history"></div>
+          </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

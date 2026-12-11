@@ -1,0 +1,43 @@
+{
+  "protocol_version": "0.1",
+  "domain": "finance.company",
+  "title": "Finance",
+  "description": "Demo resources published by finance.",
+  "resources": [
+    {
+      "id": "expense-policy",
+      "path": "/expense-policy",
+      "type": "document",
+      "title": "Expense Reimbursement Policy",
+      "description": "Travel expenses, eligible purchases and expense claim deadlines.",
+      "capabilities": [
+        "Submit a travel reimbursement",
+        "Check meal and hotel limits"
+      ],
+      "language": "en",
+      "canonical_url": "https://finance.example.com/expense-policy",
+      "access": {
+        "visibility": "organization"
+      }
+    },
+    {
+      "id": "revenue-data",
+      "path": "/revenue-data",
+      "type": "dataset",
+      "title": "Quarterly Revenue Dataset",
+      "description": "Quarterly global revenue and attributed product sales.",
+      "capabilities": [
+        "Analyze quarterly revenue",
+        "Compare gross sales"
+      ],
+      "language": "en",
+      "canonical_url": "https://finance.example.com/revenue-data",
+      "access": {
+        "visibility": "restricted",
+        "groups": [
+          "finance"
+        ]
+      }
+    }
+  ]
+}

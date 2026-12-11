@@ -1,0 +1,40 @@
+{
+  "protocol_version": "0.1",
+  "domain": "research.company",
+  "title": "Research",
+  "description": "Demo resources published by research.",
+  "resources": [
+    {
+      "id": "competitor-analysis",
+      "path": "/competitor-analysis",
+      "type": "application",
+      "title": "Competitor Analysis Assistant",
+      "description": "Automates competitor research and market analysis.",
+      "capabilities": [
+        "Compare competitor pricing",
+        "Identify market opportunities"
+      ],
+      "language": "en",
+      "canonical_url": "https://research.example.com/competitor-analysis",
+      "access": {
+        "visibility": "organization"
+      }
+    },
+    {
+      "id": "customer-insights",
+      "path": "/customer-insights",
+      "type": "document",
+      "title": "Customer Insights Library",
+      "description": "Curated customer interviews and product feedback.",
+      "capabilities": [
+        "Find customer feedback",
+        "Explore user interview findings"
+      ],
+      "language": "en",
+      "canonical_url": "https://research.example.com/customer-insights",
+      "access": {
+        "visibility": "organization"
+      }
+    }
+  ]
+}

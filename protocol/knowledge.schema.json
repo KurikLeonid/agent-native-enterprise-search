@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "knowledge.json 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_version", "domain", "title", "description", "resources"],
+  "properties": {
+    "protocol_version": {"const": "0.1"},
+    "domain": {"type": "string", "maxLength": 253, "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 200},
+    "description": {"type": "string", "maxLength": 1000},
+    "verification_token": {"type": "string", "minLength": 16, "maxLength": 128},
+    "next": {"type": "string", "minLength": 9, "maxLength": 2048},
+    "resources": {
+      "type": "array", "maxItems": 1000,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "path", "type", "title", "description", "canonical_url", "access"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$"},
+          "path": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^/"},
+          "title": {"type": "string", "minLength": 1, "maxLength": 200},
+          "description": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "type": {"enum": ["document", "application", "dataset", "database", "api", "ai_agent", "mcp_server", "tool", "repository", "service", "workflow", "other"]},
+          "capabilities": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 200}},
+          "limitations": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 200}},
+          "language": {"type": "string", "maxLength": 35, "pattern": "^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$"},
+          "canonical_url": {"type": "string", "minLength": 9, "maxLength": 2048, "pattern": "^https://"},
+          "updated_at": {"type": "string", "maxLength": 40, "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"},
+          "index": {"type": "boolean"},
+          "access": {
+            "type": "object", "additionalProperties": false, "required": ["visibility"],
+            "properties": {
+              "visibility": {"enum": ["organization", "restricted"]},
+              "groups": {"type": "array", "maxItems": 30, "items": {"type": "string", "minLength": 1, "maxLength": 100}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

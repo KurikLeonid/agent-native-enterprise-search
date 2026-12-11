@@ -1,0 +1,40 @@
+{
+  "protocol_version": "0.1",
+  "domain": "engineering.company",
+  "title": "Engineering",
+  "description": "Demo resources published by engineering.",
+  "resources": [
+    {
+      "id": "deployment-workflow",
+      "path": "/deployment-workflow",
+      "type": "workflow",
+      "title": "Deployment Rollback Runbook",
+      "description": "Restore a previous application release after a failed production deployment.",
+      "capabilities": [
+        "Roll back a deployment",
+        "Recover release"
+      ],
+      "language": "en",
+      "canonical_url": "https://engineering.example.com/deployment-workflow",
+      "access": {
+        "visibility": "organization"
+      }
+    },
+    {
+      "id": "observability",
+      "path": "/observability",
+      "type": "service",
+      "title": "Team Observability Portal",
+      "description": "Access service health, request latency and log dashboards.",
+      "capabilities": [
+        "Find service logs",
+        "Monitor production latency"
+      ],
+      "language": "en",
+      "canonical_url": "https://engineering.example.com/observability",
+      "access": {
+        "visibility": "organization"
+      }
+    }
+  ]
+}

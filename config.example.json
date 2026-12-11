@@ -1,0 +1,13 @@
+{
+  "tokens": {
+    "replace-with-a-random-admin-token": {"name": "admin", "role": "admin"},
+    "replace-with-a-random-publisher-token": {"name": "research-owner", "role": "publisher"},
+    "replace-with-a-random-agent-token": {"name": "agent", "groups": ["research"]}
+  },
+  "website_allowlist": ["publisher.example.com"],
+  "search_mode": "bm25",
+  "field_weights": {"title": 4, "capabilities": 3},
+  "rrf_constant": 60,
+  "ollama_embedding_model": null,
+  "ollama_port": 11434
+}

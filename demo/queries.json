@@ -1,0 +1,38 @@
+[
+  {
+    "query": "compare competitor pricing",
+    "relevant": [
+      "research.company/competitor-analysis"
+    ]
+  },
+  {
+    "query": "competitive intelligence",
+    "relevant": [
+      "research.company/competitor-analysis"
+    ]
+  },
+  {
+    "query": "find user interview feedback",
+    "relevant": [
+      "research.company/customer-insights"
+    ]
+  },
+  {
+    "query": "travel expense reimbursement",
+    "relevant": [
+      "finance.company/expense-policy"
+    ]
+  },
+  {
+    "query": "roll back production deployment",
+    "relevant": [
+      "engineering.company/deployment-workflow"
+    ]
+  },
+  {
+    "query": "service logs and latency",
+    "relevant": [
+      "engineering.company/observability"
+    ]
+  }
+]

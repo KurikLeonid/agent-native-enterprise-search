@@ -1,0 +1,139 @@
+{
+  "domains": [
+    {
+      "name": "hr.company",
+      "description": "Demo HR catalog for benefits, payroll and people operations.",
+      "tracked": ["taxi allowance Spain", "how do I submit a travel expense", "parental leave Spain", "book Spanish lessons"],
+      "resources": [
+        {
+          "slug": "Spain/Benefits/Reimbursement",
+          "title": "Spain employee travel reimbursement",
+          "description": "Eligibility, receipt requirements and deadlines for employees claiming work travel expenses in Spain.",
+          "reference": "https://handbook.example.com/hr/spain/travel-expenses",
+          "instructions": "Check the eligibility and receipt sections. For a submission, use the separate travel expense tool.",
+          "keywords": ["taxi allowance", "Barcelona travel expenses", "mileage claim"],
+          "negative_keywords": ["contractor only", "supplier invoice"]
+        },
+        {
+          "slug": "Spain/Benefits/Reimbursement/Submit",
+          "title": "Submit a travel expense claim",
+          "description": "Creates a draft claim for an employee business trip using trip dates, currency, total and receipt references.",
+          "reference": "hr-expenses-mcp#create_claim_draft",
+          "instructions": "Collect the trip dates, currency, amount and receipts. Create a draft and show it to the employee for review.",
+          "keywords": ["file an expense", "taxi receipt", "submit a travel expense"],
+          "negative_keywords": ["supplier invoice", "contractor only"]
+        },
+        {
+          "slug": "Spain/Benefits/ParentalLeave",
+          "title": "Spain parental leave handbook",
+          "description": "Internal guide to requesting parental leave in Spain, with notification steps and the leave request form.",
+          "reference": "https://handbook.example.com/hr/spain/parental-leave",
+          "instructions": "Use the notice checklist and link to the current leave request form.",
+          "keywords": ["paternity leave", "maternity leave", "parental leave Spain"]
+        },
+        {
+          "slug": "PeopleOps/AskHR",
+          "title": "Ask HR in Slack",
+          "description": "Slack channel for general questions about onboarding, benefits and employee paperwork.",
+          "reference": "https://slack.example.com/archives/ASKHR",
+          "instructions": "Search existing threads before asking. Refer individual cases to the HR help desk.",
+          "keywords": ["who do I ask about onboarding", "HR help"]
+        }
+      ]
+    },
+    {
+      "name": "it.company",
+      "description": "Demo employee IT support catalog.",
+      "tracked": ["reset VPN access", "status of laptop request", "service uptime dashboard"],
+      "resources": [
+        {
+          "slug": "Access/VPN/Reset",
+          "title": "Restore employee VPN access",
+          "description": "Troubleshooting guide for expired VPN profiles, setup errors and authentication failures.",
+          "reference": "https://handbook.example.com/it/vpn-reset",
+          "instructions": "Identify the operating system and exact error, then send the appropriate instructions.",
+          "keywords": ["reset VPN access", "VPN certificate expired", "connect to VPN"],
+          "negative_keywords": ["customer VPN"]
+        },
+        {
+          "slug": "Equipment/Laptop/Status",
+          "title": "Check laptop request status",
+          "description": "Looks up the current status of an employee laptop order by ticket ID.",
+          "reference": "it-service-mcp#get_laptop_request",
+          "instructions": "Ask for the IT ticket ID, then look up its status.",
+          "keywords": ["status of laptop request", "where is my laptop"]
+        },
+        {
+          "slug": "Operations/IncidentUpdates",
+          "title": "Internal IT incident announcements",
+          "description": "Slack channel with active employee IT outages, service updates and recovery notices.",
+          "reference": "https://slack.example.com/archives/ITSTATUS",
+          "instructions": "Check the most recent pinned updates and their timestamps.",
+          "keywords": ["office wifi outage", "IT outage", "service disruption"]
+        }
+      ]
+    },
+    {
+      "name": "oracle.company",
+      "description": "Demo Oracle procurement, supplier and finance resources.",
+      "tracked": ["create supplier invoice", "invoice approval status", "supplier spend dataset"],
+      "resources": [
+        {
+          "slug": "Procurement/Invoices/create_invoice",
+          "title": "Create a supplier invoice draft",
+          "description": "Creates an Oracle accounts payable draft for a supplier invoice linked to a purchase order.",
+          "reference": "oracle-finance-mcp#create_invoice_draft",
+          "instructions": "Collect the supplier ID, purchase order number, currency and invoice amount. Create a draft for review.",
+          "keywords": ["create supplier invoice", "accounts payable bill", "vendor invoice"],
+          "negative_keywords": ["personal travel expense", "employee reimbursement"]
+        },
+        {
+          "slug": "Procurement/Invoices/get_status",
+          "title": "Look up supplier invoice approval status",
+          "description": "Checks the Oracle approval or payment status for a submitted invoice number.",
+          "reference": "oracle-finance-mcp#get_invoice_status",
+          "instructions": "Use the invoice number to retrieve approval and payment status.",
+          "keywords": ["invoice approval status", "where is my supplier payment"]
+        },
+        {
+          "slug": "Procurement/Suppliers/get_user",
+          "title": "Look up a supplier portal user",
+          "description": "Finds the Oracle supplier portal account associated with a supplier ID or work email.",
+          "reference": "oracle-finance-mcp#get_user",
+          "instructions": "Search by supplier ID or work email, then check whether the returned account is active.",
+          "keywords": ["supplier portal access", "vendor account lookup"]
+        },
+        {
+          "slug": "Analytics/SupplierSpend",
+          "title": "Quarterly supplier spend dataset",
+          "description": "Quarterly procurement spend aggregated by supplier, currency and purchasing region.",
+          "reference": "bigquery:enterprise_demo.procurement.supplier_spend",
+          "instructions": "Filter by quarter and region before aggregating. Use the reporting-currency amount for cross-country comparisons.",
+          "keywords": ["supplier spend dataset", "vendor spending by region"],
+          "groups": ["finance"]
+        }
+      ]
+    }
+  ],
+  "searches": [
+    ["taxi allowance Spain", 9],
+    ["how do I submit a travel expense", 7],
+    ["parental leave Spain", 6],
+    ["who do I ask about onboarding", 3],
+    ["book Spanish lessons", 4],
+    ["employee travel reimbursement", 5],
+    ["taxi allowance Spain contractor only", 2],
+    ["reset VPN access", 8],
+    ["status of laptop request", 5],
+    ["office wifi outage", 3],
+    ["service uptime dashboard", 4],
+    ["create supplier invoice", 7],
+    ["invoice approval status", 6],
+    ["supplier portal access", 3],
+    ["compare competitor pricing", 5],
+    ["market intelligence", 3],
+    ["software release calendar", 2],
+    ["supplier spend dataset", 4]
+  ],
+  "finance_searches": [["supplier spend dataset", 5], ["analyze quarterly revenue", 4]]
+}
